@@ -161,36 +161,10 @@ export const CAREGIVER_TOPICS_HTML = `
     </article>
   </section>
 
-  <section>
-    <div class="sec-head"><h2>Publishing order</h2><p>Lead with the visit-recap + discharge pair that match “the moment caregiving starts.” Put the differentiating India post third. End with the weakest product bridge.</p></div>
-    <div class="order">
-      <span>1 · Car ride home</span><i>→</i><span>2 · First 2 weeks</span><i>→</i><span>7 · Dad in India</span><i>→</i><span>3 · Medication change</span><i>→</i><span>6 · Sibling update</span><i>→</i><span>5 · Empty portal</span><i>→</i><span>4 · What to ask</span><i>→</i><span>9 · Lab result</span><i>→</i><span>8 · Parkinson's</span><i>→</i><span>10 · Assisted living</span>
-    </div>
-    <p class="note">Your positioning line for the series, from your live homepage (verified 9 Dec 2026): “For the week caregiving starts. When a parent comes home from the hospital or gets a diagnosis, RemiMinderAI records the doctor visit, writes down what was said in plain language, and lets you share the summary and reminders with your family.” — <a href="https://www.remiminderai.com/">remiminderai.com</a></p>
-  </section>
-
-  <section>
-    <div class="two">
-      <div class="avoid"><h3 style="font-size:19px;margin-bottom:8px">Deliberately not recommended</h3><ul>
-        <li>Another generic discharge checklist</li>
-        <li>Another “10 tips for new caregivers” / burnout / self-care list — CAN, FCA, Daughterhood and DailyCaring already own these</li>
-        <li>Any post giving medical advice, interpreting labs, or judging safety (driving, living alone, wound care)</li>
-        <li>A repeat of the trust-before-technology post</li>
-      </ul><p style="font-size:14px;color:var(--muted)">Keep every post in the safe lane: lived, non-clinical, information-work. Clinical questions appear only as questions to put to the clinician/pharmacist.</p></div>
-      <div class="panel"><h3>Best founder-fit, in one line</h3><p style="font-size:15px;margin:0">What you did when the papers were few and the portal was empty; what you wish you'd recorded at the visit; how you coordinate your father's care from the US; what your mother forgetting a medication change taught you. Also useful context: Family Caregiver Alliance's <a href="https://www.caregiver.org/resource/caregiving-101-being-caregiver/">Caregiving 101</a> notes “the first stages of caregiving are the most challenging… when you are least informed about what's needed” — exactly the reader these 10 posts are for.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>Open questions — read before you quote anything</h2></div>
-    <ul class="caveats">
-      <li><strong>No search-volume claim:</strong> No Google Trends / keyword-volume data was found in this research. Ranking is by gap + founder fit, not measured search demand. Don't claim any topic is “most searched.”</li>
-      <li><strong>Reddit wording is second-hand:</strong> r/CaregiverSupport could not be read directly on 9 Dec 2026 (blocked by a “Prove your humanity” / reCAPTCHA challenge, not solved). Community phrasing here comes from indexed secondary sources.</li>
-      <li><strong>Pilot numbers:</strong> “Five families, six-week pilot” comes from your brief only — no independent source verified it.</li>
-      <li><strong>Secondary figures:</strong> The ~35.6% two-week follow-up figure (Stacker/QMedic) and Rev's 63% provider-hesitancy figure (single study, via Rev) must be attributed as above and checked against primary sources before quoting in a post.</li>
-      <li><strong>Wellthy / Cariloop blogs:</strong> “No blog found” means not found in search on 9 Dec 2026 — not proven not to exist.</li>
-      <li><strong>Pricing in secondary profiles</strong> (e.g. Saaply) was not independently verified and is not used here.</li>
-    </ul>
+  <section class="closing">
+    <h2>Don't wait until everything becomes urgent.</h2>
+    <p>Caregiving is already demanding. Keeping track of important conversations, appointments, reminders, and family updates shouldn't have to depend on one person's memory.</p>
+    <p>RemiMinderAI is designed to help older adults and family caregivers capture, organize, remember, and share important care information.</p>
   </section>
 
   <footer>

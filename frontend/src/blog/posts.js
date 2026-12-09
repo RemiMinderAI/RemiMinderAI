@@ -134,7 +134,7 @@ const RAW_POSTS = [
     date: "2026-12-09",
     description:
       "Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI actually does, and where it honestly doesn't help.",
-    readMinutes: 17,
+    readMinutes: 15,
     markdown:
       "Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI actually does, and where it honestly doesn't help. Built for the moment caregiving starts: discharge, a new diagnosis, a first specialist visit, a move into assisted living. Not for settled routines.",
   },
