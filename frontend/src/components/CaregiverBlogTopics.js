@@ -10,8 +10,6 @@ export const CAREGIVER_TOPICS_HTML = `
       <span class="pill">Audience: caregivers in the first weeks</span>
     </div>
     <h1>Don't write another checklist. Write the <em>hour after</em> the visit.</h1>
-    <p class="lede">Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI <strong>actually does</strong>, and where it honestly doesn't help. Built for the moment caregiving starts: discharge, a new diagnosis, a first specialist visit, a move into assisted living. Not for settled routines.</p>
-    <p class="lede" style="font-size:15px">Already published — don't repeat: <strong>“The Missing Piece in Family Caregiving: Building Trust Before Technology”</strong> (8 Dec 2026).</p>
 
     <div class="answer">
       <h2>The territory to own</h2>

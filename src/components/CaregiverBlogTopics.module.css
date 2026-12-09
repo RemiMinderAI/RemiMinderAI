@@ -103,24 +103,6 @@
   color: var(--teal);
 }
 
-.root :global(p.lede) {
-  font-family: "DM Sans", sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 100%;
-  margin: 16px 0 0;
-}
-
-.root :global(p.lede:first-of-type) {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-size: 1.25rem;
-  line-height: 1.5;
-  color: #152238;
-}
-
-.root :global(.lede strong),
 .root :global(.limit strong) {
   color: var(--ink);
   font-weight: 700;

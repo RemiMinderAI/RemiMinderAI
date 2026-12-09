@@ -133,10 +133,10 @@ const RAW_POSTS = [
     title: "Caregiver Blog Topics — Gaps & How RemiMinderAI Bridges Them",
     date: "2026-12-09",
     description:
-      "Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI actually does, and where it honestly doesn't help.",
-    readMinutes: 15,
+      "The strongest, least-crowded ground isn't discharge checklists or “new caregiver 101.”",
+    readMinutes: 14,
     markdown:
-      "Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI actually does, and where it honestly doesn't help. Built for the moment caregiving starts: discharge, a new diagnosis, a first specialist visit, a move into assisted living. Not for settled routines.",
+      "The strongest, least-crowded ground isn't discharge checklists or “new caregiver 101.” It's what happens when spoken instructions have to become a written plan the whole family can follow — what was actually said, what changed, what happens next, and who else knows it. Established sites cover the checklist. Almost none cover capturing the visit itself, an empty portal summary, or one sibling update that quotes the doctor instead of memory.",
   },
   {
     slug: "building-trust-before-technology-family-caregiving",

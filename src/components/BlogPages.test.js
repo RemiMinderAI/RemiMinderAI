@@ -73,7 +73,7 @@ describe("Blog", () => {
       "/blog/caregiver-blog-topics"
     );
     expect(within(postLinks[0]).getByText(/december 9, 2026/i)).toBeInTheDocument();
-    expect(within(postLinks[0]).getByText(/15 min read/i)).toBeInTheDocument();
+    expect(within(postLinks[0]).getByText(/14 min read/i)).toBeInTheDocument();
     const trustCard = screen.getByRole("link", {
       name: /the missing piece in family caregiving: building trust before technology/i,
     });
@@ -94,6 +94,11 @@ describe("Blog", () => {
         name: /don't write another checklist\. write the hour after the visit/i,
       })
     ).toBeInTheDocument();
+    expect(screen.queryByText(/your next 10 posts, ranked by gap/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/already published — don't repeat/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /the territory to own/i })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 2,
@@ -101,7 +106,7 @@ describe("Blog", () => {
       })
     ).toBeInTheDocument();
     expect(screen.getByText(/december 9, 2026/i)).toBeInTheDocument();
-    expect(screen.getByText(/15 min read/i)).toBeInTheDocument();
+    expect(screen.getByText(/14 min read/i)).toBeInTheDocument();
 
     const topics = screen.getByTestId("caregiver-topics");
     const expected = document.createElement("div");
