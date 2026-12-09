@@ -113,7 +113,7 @@ function enrichPost(post) {
     plain,
     preview: firstLinePreview(post.markdown),
     description: post.description || firstChars(plain, 155),
-    readMinutes: readingMinutes(plain),
+    readMinutes: post.readMinutes || readingMinutes(plain),
     path: `/blog/${post.slug}`,
   };
 }
@@ -128,6 +128,16 @@ function firstLinePreview(markdown) {
 }
 
 const RAW_POSTS = [
+  {
+    slug: "caregiver-blog-topics",
+    title: "Caregiver Blog Topics — Gaps & How RemiMinderAI Bridges Them",
+    date: "2026-12-09",
+    description:
+      "Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI actually does, and where it honestly doesn't help.",
+    readMinutes: 17,
+    markdown:
+      "Your next 10 posts, ranked by gap and founder fit — each one mapped to what RemiMinderAI actually does, and where it honestly doesn't help. Built for the moment caregiving starts: discharge, a new diagnosis, a first specialist visit, a move into assisted living. Not for settled routines.",
+  },
   {
     slug: "building-trust-before-technology-family-caregiving",
     title: "The Missing Piece in Family Caregiving: Building Trust Before Technology",
