@@ -38,8 +38,9 @@ export function absoluteUrl(path) {
  * Sets document title, description, Open Graph, and canonical tags for a route.
  * Restores the previous values on unmount so the homepage tags return.
  */
-export function usePageMeta({ title, description, path, type = "website" }) {
+export function usePageMeta({ title, description, path, type = "website", image }) {
   const url = absoluteUrl(path);
+  const imageUrl = image ? absoluteUrl(image) : "";
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -51,10 +52,23 @@ export function usePageMeta({ title, description, path, type = "website" }) {
     const ogType = upsertMeta("property", "og:type", type);
     const ogUrl = upsertMeta("property", "og:url", url);
     const canonical = upsertCanonical(url);
+    const ogImage = imageUrl
+      ? upsertMeta("property", "og:image", imageUrl)
+      : null;
+    const twitterImage = imageUrl
+      ? upsertMeta("name", "twitter:image", imageUrl)
+      : null;
+    const twitterTitle = imageUrl
+      ? upsertMeta("name", "twitter:title", title)
+      : null;
+    const twitterDescription = imageUrl
+      ? upsertMeta("name", "twitter:description", description)
+      : null;
 
     return () => {
       document.title = previousTitle;
       const restore = (record, attr) => {
+        if (!record) return;
         if (record.created) {
           record.el.remove();
           return;
@@ -71,8 +85,12 @@ export function usePageMeta({ title, description, path, type = "website" }) {
       restore(ogType, "content");
       restore(ogUrl, "content");
       restore(canonical, "href");
+      restore(ogImage, "content");
+      restore(twitterImage, "content");
+      restore(twitterTitle, "content");
+      restore(twitterDescription, "content");
     };
-  }, [title, description, url, type]);
+  }, [title, description, url, type, imageUrl]);
 }
 
 export { SITE_ORIGIN };

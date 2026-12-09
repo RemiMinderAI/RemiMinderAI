@@ -5,6 +5,24 @@ import {
 } from "./markdown";
 import { BEST_APPS_MARKDOWN } from "./bestAppsMarkdown";
 import { SHARE_FAMILY_MARKDOWN } from "./shareFamilyMarkdown";
+import { TRUST_BEFORE_TECHNOLOGY_MARKDOWN } from "./trustBeforeTechnologyMarkdown";
+
+const TRUST_SLIDE_ALTS = [
+  "The missing piece in family caregiving isn't technology. It's trust.",
+  "Caregiving rarely begins with a plan.",
+  "A working product doesn't mean adoption.",
+  "A free trial gets someone to explore. It doesn't create trust.",
+  "Support usually arrives after families are already overwhelmed.",
+  "I built RemiMinderAI because I lived the gap.",
+  "Record the visit. Understand what happened. Share it with family.",
+  "Five families have used it so far. The lesson: fit matters more than features.",
+  "The measure of a caregiving product isn't how many features it has. It's whether it makes someone's caregiving journey a little less overwhelming.",
+];
+
+const TRUST_SLIDES = TRUST_SLIDE_ALTS.map((alt, index) => ({
+  src: `/images/blog/building-trust-slide-${index + 1}.webp`,
+  alt,
+}));
 
 const HOW_TO_REMEMBER_MARKDOWN = `*You walked out of the appointment confident you'd remember everything. By dinner, half of it was gone.*
 
@@ -110,6 +128,27 @@ function firstLinePreview(markdown) {
 }
 
 const RAW_POSTS = [
+  {
+    slug: "building-trust-before-technology-family-caregiving",
+    title: "The Missing Piece in Family Caregiving: Building Trust Before Technology",
+    date: "2026-12-08",
+    author: "Paramita (Tina) Malakar, Founder, RemiMinderAI",
+    authorBio:
+      "Paramita Malakar is the founder of RemiMinderAI, a caregiver-focused technology platform designed to help older adults and family caregivers manage everyday care coordination. Her work is shaped by nearly two decades of personal caregiving experience and a belief that families need practical support long before they reach a crisis point. Through RemiMinderAI, she is exploring how voice technology and AI can help make caregiving information easier to capture, understand, organize, and share. She is particularly interested in building partnerships with organizations that support older adults, family caregivers, and aging communities.",
+    tags: ["Caregiving", "Trust", "Partnerships", "Product Learnings"],
+    description:
+      "Families have to trust caregiving technology before they will rely on it. Why adoption in caregiving needs to be measured differently, and what we're learning from our first pilot families.",
+    image: TRUST_SLIDES[0].src,
+    slides: TRUST_SLIDES,
+    carouselPdf: "/images/blog/building-trust-carousel.pdf",
+    closingCta: {
+      title: "Explore RemiMinderAI",
+      href: "https://remiminderai.com",
+      copy: "Available on the Apple App Store and Google Play.",
+      tagline: "Caregiving support should begin when caregiving begins.",
+    },
+    markdown: TRUST_BEFORE_TECHNOLOGY_MARKDOWN,
+  },
   {
     slug: "how-to-remember-what-doctor-said",
     title: "How to Remember What the Doctor Said After Your Appointment",

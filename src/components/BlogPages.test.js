@@ -1,10 +1,12 @@
 import React from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within, fireEvent, act } from "@testing-library/react";
 import BlogIndexPage from "./BlogIndexPage";
 import BlogArticlePage from "./BlogArticlePage";
 import MarketingHeader from "./MarketingHeader";
 import { getPostBySlug } from "../blog/posts";
+import { absoluteUrl } from "../utils/pageMeta";
+import { buildShareTargets } from "./ShareButton";
 
 function renderAt(path) {
   return render(
@@ -56,6 +58,15 @@ describe("Blog", () => {
       "href",
       "/blog/best-apps-managing-elderly-parents-medical-care-2026"
     );
+
+    const postLinks = screen.getAllByRole("link").filter((link) =>
+      /^\/blog\/.+/.test(link.getAttribute("href") || "")
+    );
+    expect(postLinks[0]).toHaveAttribute(
+      "href",
+      "/blog/building-trust-before-technology-family-caregiving"
+    );
+    expect(within(postLinks[0]).getByText(/december 8, 2026/i)).toBeInTheDocument();
   });
 
   test("renders the article with H1, meta, H2 sections, and download CTA", () => {
@@ -82,6 +93,9 @@ describe("Blog", () => {
       screen.getByAltText(/download on the app store/i)
     ).toBeInTheDocument();
     expect(screen.getByAltText(/get it on google play/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /share this article/i })
+    ).toHaveAttribute("aria-expanded", "false");
 
     const post = getPostBySlug("how-to-remember-what-doctor-said");
     expect(document.title).toBe(`${post.title} | RemiMinderAI`);
@@ -142,6 +156,133 @@ describe("Blog", () => {
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByText(/if your biggest problem is/i)).toBeInTheDocument();
     expect(document.title).toMatch(/best apps for managing elderly parents/i);
+  });
+
+  test("renders the trust-before-technology article with carousel and share metadata", () => {
+    renderAt("/blog/building-trust-before-technology-family-caregiving");
+    const post = getPostBySlug("building-trust-before-technology-family-caregiving");
+    const canonical = absoluteUrl(post.path);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: post.title })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/paramita \(tina\) malakar, founder, remiminderai/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/december 8, 2026/i)).toBeInTheDocument();
+    expect(screen.getByText("Caregiving")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /a working product doesn't automatically mean adoption/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /prefer the short version/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText("1 / 9")).toBeInTheDocument();
+    expect(
+      screen.getByAltText(
+        "The missing piece in family caregiving isn't technology. It's trust."
+      )
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /next slide/i }));
+    expect(screen.getByText("2 / 9")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /download the carousel \(pdf\)/i })).toHaveAttribute(
+      "href",
+      "/images/blog/building-trust-carousel.pdf"
+    );
+    expect(screen.getByRole("link", { name: /explore remiminderai/i })).toHaveAttribute(
+      "href",
+      "https://remiminderai.com"
+    );
+    expect(
+      screen.getByText(/available on the apple app store and google play/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/caregiving support should begin when caregiving begins/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/nearly two decades of personal caregiving/i)).toBeInTheDocument();
+    expect(document.title).toBe(`${post.title} | RemiMinderAI`);
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      "content",
+      post.description
+    );
+    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      canonical
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      canonical
+    );
+    expect(document.head.querySelector('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      absoluteUrl(post.image)
+    );
+    expect(document.head.querySelector('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      absoluteUrl(post.image)
+    );
+  });
+
+  test("share button copies the canonical url and lists social targets", async () => {
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    renderAt("/blog/how-to-remember-what-doctor-said");
+    const post = getPostBySlug("how-to-remember-what-doctor-said");
+    const url = absoluteUrl(post.path);
+
+    fireEvent.click(screen.getByRole("button", { name: /share this article/i }));
+    const menu = screen.getByRole("menu");
+    expect(screen.getByRole("button", { name: /share this article/i })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+    buildShareTargets(post.title, url).forEach((target) => {
+      const item = within(menu).getByRole("menuitem", { name: target.label });
+      expect(item).toHaveAttribute("href", target.href);
+      expect(target.href).not.toMatch(/utm_|fbclid|ref=/);
+      expect(decodeURIComponent(target.href)).toContain(url);
+    });
+
+    await act(async () => {
+      fireEvent.click(within(menu).getByRole("menuitem", { name: /copy link/i }));
+    });
+    expect(writeText).toHaveBeenCalledWith(url);
+    expect(within(menu).getByRole("menuitem", { name: /link copied/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  test("share button uses the system share sheet when it is available", async () => {
+    const share = jest.fn().mockResolvedValue(undefined);
+    const descriptor = Object.getOwnPropertyDescriptor(navigator, "share");
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      writable: true,
+      value: share,
+    });
+    try {
+      renderAt("/blog/best-apps-managing-elderly-parents-medical-care-2026");
+      const post = getPostBySlug("best-apps-managing-elderly-parents-medical-care-2026");
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: /share this article/i }));
+      });
+      expect(share).toHaveBeenCalledWith({
+        title: post.title,
+        text: post.description,
+        url: absoluteUrl(post.path),
+      });
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    } finally {
+      if (descriptor) Object.defineProperty(navigator, "share", descriptor);
+      else delete navigator.share;
+    }
   });
 
   test("unknown slug shows a not-found state", () => {
