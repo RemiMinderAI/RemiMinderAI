@@ -73,7 +73,7 @@ describe("Blog", () => {
       "/blog/caregiver-blog-topics"
     );
     expect(within(postLinks[0]).getByText(/december 9, 2026/i)).toBeInTheDocument();
-    expect(within(postLinks[0]).getByText(/17 min read/i)).toBeInTheDocument();
+    expect(within(postLinks[0]).getByText(/15 min read/i)).toBeInTheDocument();
     const trustCard = screen.getByRole("link", {
       name: /the missing piece in family caregiving: building trust before technology/i,
     });
@@ -101,7 +101,7 @@ describe("Blog", () => {
       })
     ).toBeInTheDocument();
     expect(screen.getByText(/december 9, 2026/i)).toBeInTheDocument();
-    expect(screen.getByText(/17 min read/i)).toBeInTheDocument();
+    expect(screen.getByText(/15 min read/i)).toBeInTheDocument();
 
     const topics = screen.getByTestId("caregiver-topics");
     const expected = document.createElement("div");
@@ -162,6 +162,22 @@ describe("Blog", () => {
     expect(topicCard(/the car ride home/i)).not.toHaveClass("hidden");
     expect(topicCard(/the doctor changed a medication/i)).not.toHaveClass("hidden");
     expect(topicCard(/the lab result just landed/i)).not.toHaveClass("hidden");
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Don't wait until everything becomes urgent.",
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /shouldn't have to depend on one person's memory/i
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /publishing order/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: /open questions/i })
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /key sources/i })).toBeInTheDocument();
 
     expect(screen.getByRole("link", { name: /explore remiminderai/i })).toHaveAttribute(
       "href",
