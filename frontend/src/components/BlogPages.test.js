@@ -3,6 +3,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { render, screen, within, fireEvent, act } from "@testing-library/react";
 import BlogIndexPage from "./BlogIndexPage";
 import BlogArticlePage from "./BlogArticlePage";
+import CaregiverBlogTopicsPage from "./CaregiverBlogTopicsPage";
+import { CAREGIVER_TOPICS_HTML } from "./CaregiverBlogTopics";
 import MarketingHeader from "./MarketingHeader";
 import { getPostBySlug } from "../blog/posts";
 import { absoluteUrl } from "../utils/pageMeta";
@@ -13,6 +15,10 @@ function renderAt(path) {
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/blog" element={<BlogIndexPage />} />
+        <Route
+          path="/blog/caregiver-blog-topics"
+          element={<CaregiverBlogTopicsPage />}
+        />
         <Route path="/blog/:slug" element={<BlogArticlePage />} />
       </Routes>
     </MemoryRouter>
@@ -64,9 +70,130 @@ describe("Blog", () => {
     );
     expect(postLinks[0]).toHaveAttribute(
       "href",
+      "/blog/caregiver-blog-topics"
+    );
+    expect(within(postLinks[0]).getByText(/december 9, 2026/i)).toBeInTheDocument();
+    expect(within(postLinks[0]).getByText(/17 min read/i)).toBeInTheDocument();
+    const trustCard = screen.getByRole("link", {
+      name: /the missing piece in family caregiving: building trust before technology/i,
+    });
+    expect(trustCard).toHaveAttribute(
+      "href",
       "/blog/building-trust-before-technology-family-caregiving"
     );
-    expect(within(postLinks[0]).getByText(/december 8, 2026/i)).toBeInTheDocument();
+    expect(within(trustCard).getByText(/december 8, 2026/i)).toBeInTheDocument();
+  });
+
+  test("renders caregiver blog topics with the source copy, filters, and explore section", () => {
+    renderAt("/blog/caregiver-blog-topics");
+    const post = getPostBySlug("caregiver-blog-topics");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /don't write another checklist\. write the hour after the visit/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /what's saturated — and where the opening is/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/december 9, 2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/17 min read/i)).toBeInTheDocument();
+
+    const topics = screen.getByTestId("caregiver-topics");
+    const expected = document.createElement("div");
+    expected.innerHTML = CAREGIVER_TOPICS_HTML;
+    expect(topics.textContent.replace(/\s+/g, " ").trim()).toBe(
+      expected.textContent.replace(/\s+/g, " ").trim()
+    );
+    const hrefs = [...CAREGIVER_TOPICS_HTML.matchAll(/href="([^"]+)"/g)].map(
+      (match) => match[1]
+    );
+    expect(
+      [...topics.querySelectorAll("a")].map((link) => link.getAttribute("href"))
+    ).toEqual(hrefs);
+
+    const topicCard = (name) =>
+      screen.getByRole("heading", { name, hidden: true }).closest("article");
+
+    expect(screen.getByRole("button", { name: "All 10" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    expect(topicCard(/the car ride home/i)).not.toHaveClass("hidden");
+    expect(topicCard(/the first month in assisted living/i)).not.toHaveClass(
+      "hidden"
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Urgent — publish first" }));
+    expect(
+      screen.getByRole("button", { name: "Urgent — publish first" })
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "All 10" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+    expect(topicCard(/the car ride home/i)).not.toHaveClass("hidden");
+    expect(topicCard(/the first two weeks after discharge/i)).not.toHaveClass(
+      "hidden"
+    );
+    expect(topicCard(/the portal is empty/i)).toHaveClass("hidden");
+    expect(topicCard(/the first month in assisted living/i)).toHaveClass("hidden");
+
+    fireEvent.click(screen.getByRole("button", { name: "Direct bridge only" }));
+    expect(topicCard(/the portal is empty/i)).not.toHaveClass("hidden");
+    expect(topicCard(/the sibling update/i)).not.toHaveClass("hidden");
+    expect(topicCard(/the first two weeks after discharge/i)).toHaveClass("hidden");
+    expect(topicCard(/after a parkinson's/i)).toHaveClass("hidden");
+
+    fireEvent.click(screen.getByRole("button", { name: "Evergreen" }));
+    expect(topicCard(/the car ride home/i)).toHaveClass("hidden");
+    expect(
+      topicCard(/what to ask the doctor when you don't yet know/i)
+    ).not.toHaveClass("hidden");
+    expect(topicCard(/the first month in assisted living/i)).not.toHaveClass(
+      "hidden"
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "All 10" }));
+    expect(topicCard(/the car ride home/i)).not.toHaveClass("hidden");
+    expect(topicCard(/the doctor changed a medication/i)).not.toHaveClass("hidden");
+    expect(topicCard(/the lab result just landed/i)).not.toHaveClass("hidden");
+
+    expect(screen.getByRole("link", { name: /explore remiminderai/i })).toHaveAttribute(
+      "href",
+      "https://remiminderai.com"
+    );
+    expect(
+      screen.getByText(/available on the apple app store and google play/i)
+    ).toBeInTheDocument();
+    expect(screen.getByAltText(/download on the app store/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/get it on google play/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/caregiving support should begin when caregiving begins/i)
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /← all articles/i })).toHaveAttribute(
+      "href",
+      "/blog"
+    );
+
+    expect(document.title).toBe(`${post.title} | RemiMinderAI`);
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      "content",
+      post.description
+    );
+    expect(post.description.length).toBeLessThanOrEqual(155);
+    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      absoluteUrl(post.path)
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      absoluteUrl(post.path)
+    );
   });
 
   test("renders the article with H1, meta, H2 sections, and download CTA", () => {

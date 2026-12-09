@@ -10,6 +10,7 @@ import YourStartGuidePage from "./components/YourStartGuidePage";
 import FutureVisionPage from "./components/FutureVisionPage";
 import BlogIndexPage from "./components/BlogIndexPage";
 import BlogArticlePage from "./components/BlogArticlePage";
+import CaregiverBlogTopicsPage from "./components/CaregiverBlogTopicsPage";
 import PrivacyPolicyPage from "./components/PrivacyPolicyPage";
 import TermsOfServicePage from "./components/TermsOfServicePage";
 import DeleteAccountPage from "./components/DeleteAccountPage";
@@ -67,6 +68,7 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/your-start-guide" element={<YourStartGuidePage />} />
+          <Route path="/blog/caregiver-blog-topics" element={<CaregiverBlogTopicsPage />} />
           <Route path="/blog/:slug" element={<BlogArticlePage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/future-vision" element={<FutureVisionPage />} />
