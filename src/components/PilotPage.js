@@ -277,8 +277,8 @@ export default function PilotPage() {
                 families, with no extra work for your staff.
               </p>
               <ul className={styles.checks}>
-                <CheckItem>2 months free for each pilot family</CheckItem>
-                <CheckItem>3 to 5 families per partner</CheckItem>
+                <CheckItem>6 weeks free for each pilot family</CheckItem>
+                <CheckItem>2 to 3 families per partner</CheckItem>
                 <CheckItem>
                   We handle setup and support, so no extra work for your staff
                 </CheckItem>
