@@ -2,7 +2,7 @@ import publicPages from "./publicPages.json";
 
 const HOME_TITLE = "RemiMinderAI: Doctor Visit Summaries for Families";
 const HOME_DESCRIPTION =
-  "For the week caregiving starts. Record a parent's doctor visit, get an AI summary, organize medications and next steps, and share care information with family.";
+  "For the week caregiving starts. Record a parent's doctor visit, get a plain-language summary, organize next steps, and share care information with family.";
 
 describe("public page metadata", () => {
   const pages = publicPages.pages;
