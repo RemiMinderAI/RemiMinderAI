@@ -55,13 +55,13 @@ describe("Pilot page", () => {
     renderPage();
 
     expect(document.title).toBe(
-      "Pilot RemiMinderAI with Your Families | RemiMinderAI"
+      "Partner With RemiMinderAI | Family Care Programs"
     );
     expect(
       document.head.querySelector('meta[name="description"]')
     ).toHaveAttribute(
       "content",
-      "Partner with RemiMinderAI to pilot visit summaries and shared care information with the families you serve."
+      "Partner with RemiMinderAI to explore visit summaries and shared care information with the families and communities you serve."
     );
 
     expect(

@@ -10,7 +10,7 @@ import ShareButton from "./ShareButton";
 import CaregiverBlogTopics from "./CaregiverBlogTopics";
 import { formatPostDate, getPostBySlug } from "../blog/posts";
 import { absoluteUrl } from "../utils/pageMeta";
-import { usePublicPageMeta } from "../seo/usePublicPageMeta";
+import { getPublicPage, usePublicPageMeta } from "../seo/usePublicPageMeta";
 import { pageJsonLd } from "../seo/jsonLd";
 import { ANDROID_URL, IOS_URL, trackDownloadClick } from "../constants/site";
 
@@ -49,13 +49,14 @@ function StoreBadges() {
 
 export default function CaregiverBlogTopicsPage() {
   const post = getPostBySlug(SLUG);
+  const page = post ? getPublicPage(post.path) : null;
   const [scrolled, setScrolled] = useState(false);
 
   usePublicPageMeta(post ? post.path : `/blog/${SLUG}`, {
-    title: post ? `${post.title} | RemiMinderAI` : "Article not found | RemiMinderAI",
-    description: post
+    title: page?.title || (post ? `${post.title} | RemiMinderAI` : "Article not found | RemiMinderAI"),
+    description: page?.description || (post
       ? post.description
-      : "This article is not available on RemiMinderAI.",
+      : "This article is not available on RemiMinderAI."),
     type: "article",
     robots: "noindex,nofollow",
     jsonLd: post ? pageJsonLd("article", post) : pageJsonLd("page"),
