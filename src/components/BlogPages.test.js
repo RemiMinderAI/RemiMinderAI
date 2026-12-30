@@ -7,6 +7,7 @@ import CaregiverBlogTopicsPage from "./CaregiverBlogTopicsPage";
 import { CAREGIVER_TOPICS_HTML } from "./CaregiverBlogTopics";
 import MarketingHeader from "./MarketingHeader";
 import { getPostBySlug } from "../blog/posts";
+import { getPublicPage } from "../seo/usePublicPageMeta";
 import { absoluteUrl } from "../utils/pageMeta";
 import { buildShareTargets } from "./ShareButton";
 
@@ -205,12 +206,13 @@ describe("Blog", () => {
       "/blog"
     );
 
-    expect(document.title).toBe(`${post.title} | RemiMinderAI`);
+    const page = getPublicPage(post.path);
+    expect(document.title).toBe(page.title);
     expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
       "content",
-      post.description
+      page.description
     );
-    expect(post.description.length).toBeLessThanOrEqual(155);
+    expect(page.description.length).toBeLessThanOrEqual(155);
     expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute(
       "content",
       absoluteUrl(post.path)
@@ -250,11 +252,12 @@ describe("Blog", () => {
     ).toHaveAttribute("aria-expanded", "false");
 
     const post = getPostBySlug("how-to-remember-what-doctor-said");
-    expect(document.title).toBe(`${post.title} | RemiMinderAI`);
+    const page = getPublicPage(post.path);
+    expect(document.title).toBe(page.title);
     expect(
       document.head.querySelector('meta[name="description"]')
-    ).toHaveAttribute("content", post.description);
-    expect(post.description.length).toBeLessThanOrEqual(155);
+    ).toHaveAttribute("content", page.description);
+    expect(page.description.length).toBeLessThanOrEqual(155);
     expect(
       document.head.querySelector('meta[property="og:type"]')
     ).toHaveAttribute("content", "article");
@@ -286,7 +289,7 @@ describe("Blog", () => {
         name: /why long-distance caregiving can be so difficult/i,
       })
     ).toBeInTheDocument();
-    expect(document.title).toMatch(/how to share medical information/i);
+    expect(document.title).toMatch(/share medical info with family far away/i);
     expect(
       document.head.querySelector('meta[property="og:type"]')
     ).toHaveAttribute("content", "article");
@@ -307,7 +310,7 @@ describe("Blog", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByText(/if your biggest problem is/i)).toBeInTheDocument();
-    expect(document.title).toMatch(/best apps for managing elderly parents/i);
+    expect(document.title).toMatch(/best apps for elderly parents/i);
   });
 
   test("renders the trust-before-technology article with carousel and share metadata", () => {
@@ -355,10 +358,11 @@ describe("Blog", () => {
       screen.getByText(/caregiving support should begin when caregiving begins/i)
     ).toBeInTheDocument();
     expect(screen.getByText(/nearly two decades of personal caregiving/i)).toBeInTheDocument();
-    expect(document.title).toBe(`${post.title} | RemiMinderAI`);
+    const page = getPublicPage(post.path);
+    expect(document.title).toBe(page.title);
     expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
       "content",
-      post.description
+      page.description
     );
     expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute(
       "content",

@@ -8,7 +8,7 @@ import styles from "./BlogPages.module.css";
 import { getPostBySlug, formatPostDate } from "../blog/posts";
 import { markdownToReact } from "../blog/markdown";
 import { absoluteUrl } from "../utils/pageMeta";
-import { usePublicPageMeta } from "../seo/usePublicPageMeta";
+import { getPublicPage, usePublicPageMeta } from "../seo/usePublicPageMeta";
 import { pageJsonLd } from "../seo/jsonLd";
 import { ANDROID_URL, IOS_URL, trackDownloadClick } from "../constants/site";
 import ShareButton from "./ShareButton";
@@ -75,13 +75,14 @@ function ArticleDownloadCta({ post }) {
 export default function BlogArticlePage() {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
+  const page = post ? getPublicPage(post.path) : null;
   const [scrolled, setScrolled] = useState(false);
 
   usePublicPageMeta(post ? post.path : `/blog/${slug || ""}`, {
-    title: post ? `${post.title} | RemiMinderAI` : "Article not found | RemiMinderAI",
-    description: post
+    title: page?.title || (post ? `${post.title} | RemiMinderAI` : "Article not found | RemiMinderAI"),
+    description: page?.description || (post
       ? post.description
-      : "This article is not available on RemiMinderAI.",
+      : "This article is not available on RemiMinderAI."),
     type: post ? "article" : "website",
     image: post?.image,
     robots: post ? "index,follow" : "noindex,follow",
