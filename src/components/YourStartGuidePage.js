@@ -187,7 +187,7 @@ export default function YourStartGuidePage() {
           <MainSection id="getting-started" title="1. Getting Started">
             <Subsection id="system-requirements" title="1.1 System Requirements">
               <ul>
-                <li>iPhone running iOS 15 or later</li>
+                <li>iPhone running iOS 15.6 or later</li>
                 <li>Android phone running Android 10 or later</li>
                 <li>
                   Active internet connection required for recording, summaries,
@@ -198,16 +198,22 @@ export default function YourStartGuidePage() {
             </Subsection>
 
             <Subsection id="download-install" title="1.2 Download and Install">
-              <p>Download RemiMinderAI from:</p>
-              <ul>
-                <li>Apple App Store — search &ldquo;RemiMinderAI&rdquo;</li>
-                <li>Google Play Store — search &ldquo;RemiMinderAI&rdquo;</li>
-                <li>
-                  Or visit{" "}
-                  <a href="https://www.remiminderai.com">www.remiminderai.com</a>{" "}
-                  for direct download links
-                </li>
-              </ul>
+              <p>
+                Download RemiMinderAI from the App Store:{" "}
+                <a href={IOS_URL} target="_blank" rel="noopener noreferrer">
+                  {IOS_URL}
+                </a>
+              </p>
+              <p>
+                Download RemiMinderAI from Google Play:{" "}
+                <a href={ANDROID_URL} target="_blank" rel="noopener noreferrer">
+                  {ANDROID_URL}
+                </a>
+              </p>
+              <p>
+                You can also use the download buttons on{" "}
+                <a href="https://remiminderai.com">remiminderai.com</a>.
+              </p>
             </Subsection>
 
             <Subsection id="create-account" title="1.3 Create Your Account">
@@ -486,7 +492,7 @@ export default function YourStartGuidePage() {
               </ol>
               <aside className={styles.tip}>
                 No special commands are required. Speak the way you normally
-                would.
+                would. RemiVox voice reminders are currently English-only.
               </aside>
             </Subsection>
 
@@ -669,7 +675,7 @@ export default function YourStartGuidePage() {
               Your AI health companion — so nothing gets forgotten.
             </p>
             <p>
-              <a href="https://www.remiminderai.com">www.remiminderai.com</a>
+              <a href="https://remiminderai.com">remiminderai.com</a>
               {" | "}
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               <br />
@@ -681,7 +687,7 @@ export default function YourStartGuidePage() {
 
       <section className={styles.cta} aria-labelledby="guide-cta-heading">
         <h2 id="guide-cta-heading">Ready to get started?</h2>
-        <p>Download the app — no credit card needed.</p>
+        <p>Download the app on the App Store or Google Play.</p>
         <div className={styles.storeButtons}>
           <a
             href={IOS_URL}

@@ -58,7 +58,8 @@ const LandingPage = () => {
             </h2>
             <p className={styles.remiVoxDescription}>
               Turn spoken words into reminders and ask questions about your health
-              records&mdash;all without typing.
+              records&mdash;all without typing. RemiVox voice reminders are
+              currently English-only.
             </p>
             <div className={styles.remiVoxOffer}>
               <CheckCircle2 size={16} aria-hidden="true" />

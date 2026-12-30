@@ -20,7 +20,7 @@ export default function AnyLanguageSection() {
       <div className={styles.inner}>
         <p className={styles.badge}>Multilingual support</p>
         <h2 id="any-language-heading" className={styles.title}>
-          One visit. Any language.
+          One visit. More than one language.
         </h2>
         <p className={styles.subtitle}>
           RemiMinderAI generates summaries in the language your family actually
@@ -39,7 +39,8 @@ export default function AnyLanguageSection() {
         </div>
 
         <p className={styles.more}>
-          + English, Bengali, Portuguese, French, German and more
+          Summaries can be generated in more than one language. RemiVox voice
+          reminders are English-only.
         </p>
       </div>
     </section>
