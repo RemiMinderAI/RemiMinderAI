@@ -244,7 +244,7 @@ export default function FutureVisionPage() {
               </p>
             </div>
             <div className={styles.deployCard}>
-              <div className={styles.deployTag}>Also Available</div>
+              <div className={styles.deployTag}>Planned</div>
               <h3>Private Cloud</h3>
               <p>
                 A dedicated RemiMinderAI cloud environment for organizations that prefer faster

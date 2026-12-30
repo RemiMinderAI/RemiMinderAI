@@ -188,7 +188,7 @@ export default function YourStartGuidePage() {
             <Subsection id="system-requirements" title="1.1 System Requirements">
               <ul>
                 <li>iPhone running iOS 15.6 or later</li>
-                <li>Android phone running Android 10 or later</li>
+                <li>Android phone running Android 7.0 or later</li>
                 <li>
                   Active internet connection required for recording, summaries,
                   and syncing
@@ -364,7 +364,10 @@ export default function YourStartGuidePage() {
               title="3.3 Changing Summary Language"
             >
               <p>
-                RemiMinderAI supports summaries in 10 languages. To change:
+                RemiMinderAI can generate AI summaries in more than one language.
+                When you select a language other than English, the summary can
+                be generated in that language. RemiVox voice reminders are
+                currently available in English only. To change:
               </p>
               <ol>
                 <li>
