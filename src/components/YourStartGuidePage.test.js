@@ -84,6 +84,31 @@ describe("Your Start Guide", () => {
       screen.getByAltText(/download on the app store/i)
     ).toBeInTheDocument();
     expect(screen.getByAltText(/get it on google play/i)).toBeInTheDocument();
+    expect(screen.getByText(/iphone running ios 15\.6 or later/i)).toBeInTheDocument();
+    expect(screen.getByText(/android phone running android 7\.0 or later/i)).toBeInTheDocument();
+    expect(screen.queryByText(/android 10 or later/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/can generate AI summaries in more than one language/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/summaries in 10 languages/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "https://apps.apple.com/us/app/remiminderai/id6776771952",
+      })
+    ).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/us/app/remiminderai/id6776771952"
+    );
+    expect(
+      screen.getByRole("link", {
+        name: "https://play.google.com/store/apps/details?id=com.remiminderai.app",
+      })
+    ).toHaveAttribute(
+      "href",
+      "https://play.google.com/store/apps/details?id=com.remiminderai.app"
+    );
+    expect(screen.queryByText(/search .RemiMinderAI/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/no credit card needed/i)).not.toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /team@remiminderai\.com/i }).length
     ).toBeGreaterThanOrEqual(1);

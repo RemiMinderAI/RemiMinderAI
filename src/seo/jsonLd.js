@@ -45,12 +45,12 @@ export const SOFTWARE_APPLICATION_JSON_LD = {
   applicationCategory: "HealthApplication",
   operatingSystem: "iOS, Android",
   description:
-    "RemiMinderAI is an AI healthcare companion app that records doctor visits, generates summaries, scans lab results, sets voice reminders, and shares care plans with family — in 10 languages. Built for caregivers and older adults.",
+    "RemiMinderAI is a caregiver-first family care organization tool that records doctor visits with consent, generates AI visit summaries, scans prescriptions and documents, sets RemiVox reminders, and shares care information with family. Built for caregivers and older adults.",
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "USD",
-    description: "Free 14-day trial. No credit card required.",
+    description: "14-day free trial for new subscribers.",
   },
   url: `${SITE_ORIGIN}/`,
   downloadUrl: [IOS_URL, ANDROID_URL],

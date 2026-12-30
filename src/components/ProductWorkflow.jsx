@@ -30,7 +30,7 @@ const STEPS = [
   {
     number: "05",
     icon: Share2,
-    title: "Share with family in real time",
+    title: "Share with family",
     body: "Keep caregivers aligned on the plan, even if they weren’t in the exam room.",
   },
 ];

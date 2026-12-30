@@ -8,7 +8,7 @@ import SiteFooter from "./SiteFooter";
 import MarketingHeader from "./MarketingHeader";
 import profileParamita from "../assets/profilephotos/tina.jfif";
 import profileAngkon from "../assets/profilephotos/angkon.jpg";
-import { CONTACT_EMAIL } from "../constants/site";
+import { ANDROID_URL, IOS_URL, trackDownloadClick } from "../constants/site";
 import { openContactModal } from "./ContactModal";
 import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 /** About page copy per marketing spec (About Page — RemiMinderAI). */
@@ -37,7 +37,7 @@ const AboutPage = () => {
     {
       id: "genai",
       name: "Generative AI",
-      bio: "Powered by Google Gemini via Vertex AI for real-time visit transcription, medical summarization, and personalized health action plans.",
+      bio: "Powered by Google Gemini via Vertex AI for visit transcription, medical summarization, and personalized health action plans.",
     },
   ];
 
@@ -63,7 +63,7 @@ const AboutPage = () => {
     "Encrypted. Recordings and summaries are encrypted in storage and in transit.",
     "Yours to share. You control whether to share with a caregiver.",
     "Minimal data. We don't ask for medical record numbers, dates of birth, or SSNs.",
-    "Sign in with Google. No separate password to manage.",
+    "Sign in with email, Google, or Apple on iPhone. Use the same method when you return.",
     "No selling, no ads. We don't sell user data. We don't serve ads. Our business model is the product, not the people using it.",
     "You control who sees what. Patients can grant full or partial access to caregivers and revoke it at any time. You decide what's shared, with whom, and for how long.",
   ];
@@ -71,7 +71,7 @@ const AboutPage = () => {
   const roadmapItems = [
     "Provider documentation pilot and care team collaboration",
     "Healthcare organization integrations and API platform",
-    "Multilingual voice support",
+    "Expanded multilingual voice support, including RemiVox",
   ];
 
   const companyLines = [
@@ -94,17 +94,17 @@ const AboutPage = () => {
         <div className={styles.sectionNarrow}>
           <h1 className={styles.heroTitle}>About RemiMinderAI</h1>
           <p className={styles.heroSub}>
-            Healthcare coordination, finally built for the people doing the coordinating.
+            Family care, organized for the people doing the coordinating.
           </p>
           <div className={styles.prose}>
             <p>
-              RemiMinderAI is an AI-native health management platform that helps families capture,
-              organize, and act on medical information so critical care moments never slip through the
-              cracks.
+              RemiMinderAI is a caregiver-first family care organization tool. It helps families
+              record doctor visits with consent, review AI-generated visit summaries, scan
+              prescriptions and documents, share care information with family, and set reminders
+              through RemiVox.
             </p>
             <p>
-              We turn fragmented doctor visits, medication schedules, and scattered records into a single,
-              shared source of truth for patients and the caregivers who support them.
+              The iOS and Android apps are publicly available on the App Store and Google Play.
             </p>
           </div>
         </div>
@@ -138,17 +138,15 @@ const AboutPage = () => {
               </h2>
               <div className={styles.prose}>
                 <p>
-                  RemiMinderAI is an AI-powered health management platform that helps patients record,
-                  organize, and share their health information with caregivers and healthcare providers.
+                  RemiMinderAI helps caregivers and families keep important care information in one
+                  place. With consent, you can record a doctor visit, get an AI-generated summary,
+                  scan prescriptions and documents, share information with invited family members,
+                  and set reminders.
                 </p>
                 <p>
-                  Our mobile and web application uses advanced speech recognition and natural language
-                  processing to transcribe doctor visits, extract key medical information, and generate
-                  actionable health insights.
-                </p>
-                <p>
-                  The platform connects patients with their care team in real time, turning every
-                  appointment into structured, shareable knowledge instead of forgotten conversations.
+                  RemiVox voice reminders are currently English-only. RemiMinderAI is not a
+                  diagnostic or treatment tool. Summaries and transcriptions can be incomplete or
+                  inaccurate and should be checked against what the clinician said.
                 </p>
               </div>
             </div>
@@ -163,7 +161,7 @@ const AboutPage = () => {
                   <sup>1</sup>
                 </li>
                 <li>
-                  Caregivers lack real-time visibility into their loved ones&apos; health status and
+                  Caregivers often lack a clear view of their loved ones&apos; health status and
                   appointments
                 </li>
                 <li>
@@ -255,8 +253,8 @@ const AboutPage = () => {
               <h3 className={styles.teamName}>Paramita (Tina) Malakar</h3>
               <p className={styles.teamRole}>Founder &amp; CEO</p>
               <p className={styles.teamBio}>
-                18+ years in enterprise delivery across federal IT and HealthTech. Built RemiMinderAI
-                solo from idea to beta in under 6 months.
+                18+ years in enterprise delivery across federal IT and HealthTech. Founder of
+                RemiMinderAI, now publicly available on iOS and Android.
               </p>
               <p className={styles.teamCreds}>
                 BS Business Management &amp; E-Global Business · PMP · CSM · AIPM · Security+ CE
@@ -355,9 +353,35 @@ const AboutPage = () => {
       <section className={`${styles.section} ${styles.altCream}`}>
         <div className={styles.sectionNarrow} style={{ textAlign: "center" }}>
           <p className={styles.prose} style={{ marginBottom: "22px" }}>
-            Want early access? We&apos;re onboarding a limited group of families and caregivers during private
-            beta. If RemiMinderAI sounds like something you or someone you love needs, request an invite.
+            RemiMinderAI is available now on iPhone and Android. Download the app from the App Store
+            or Google Play. Questions? Contact the team.
           </p>
+          <div className={landingStyles.heroDownloadRow} style={{ justifyContent: "center", marginBottom: "18px" }}>
+            <a
+              href={IOS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackDownloadClick}
+            >
+              <img
+                src="/images/app-store-badge.svg"
+                alt="Download on the App Store"
+                height={48}
+              />
+            </a>
+            <a
+              href={ANDROID_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackDownloadClick}
+            >
+              <img
+                src="/images/google-play-badge.png"
+                alt="Get it on Google Play"
+                height={48}
+              />
+            </a>
+          </div>
           <div className={styles.ctaRow}>
             <button
               type="button"

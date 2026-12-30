@@ -30,12 +30,12 @@ const SPREADSHEET = [
 ];
 
 const REMI = [
-  "Recorded and AI-summarized, word for word",
+  "Recorded and turned into an AI summary",
   "Set a voice reminder once, she gets notified on time",
   "Set it as a reminder — she won't miss it",
   "OCR scans it, stores it clearly",
   "Big buttons, voice input, works on her phone",
-  "Summaries in 10 languages",
+  "Summaries in more than one language",
 ];
 
 export default function WhyNotGroupTextSection() {

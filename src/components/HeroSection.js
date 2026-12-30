@@ -18,7 +18,7 @@ const TRUST_ITEMS = [
   { icon: ShieldCheck, label: "HIPAA-conscious design" },
   { icon: Lock, label: "Encrypted" },
   { icon: Smartphone, label: "iOS + Android" },
-  { icon: Globe, label: "10 languages" },
+  { icon: Globe, label: "Multilingual summaries" },
 ];
 
 const HERO_ACTIONS = [
@@ -26,7 +26,7 @@ const HERO_ACTIONS = [
   { icon: FileText, label: "Summarize" },
   { icon: ScanLine, label: "Scan" },
   { icon: Bell, label: "Voice reminders" },
-  { icon: Share2, label: "Share live" },
+  { icon: Share2, label: "Share" },
 ];
 
 export default function HeroSection() {
@@ -62,9 +62,9 @@ export default function HeroSection() {
               </p>
 
               <p className={`${styles.hero2Sub} ${styles.heroAnimSub}`}>
-                Record the visit, get an AI summary, scan lab results, set
-                reminders by voice, and share with family in real time — in 10
-                languages.
+                Record the visit, get an AI summary, scan prescriptions and
+                documents, set reminders with RemiVox, and share care
+                information with family.
               </p>
 
               <ul className={`${styles.heroActionList} ${styles.heroAnimSub}`}>
@@ -114,8 +114,7 @@ export default function HeroSection() {
                   </a>
                 </div>
                 <p className={styles.heroTrialLine}>
-                  Free 14-day trial <span aria-hidden="true">|</span> No credit
-                  card required
+                  14-day free trial for new subscribers
                 </p>
               </div>
             </div>

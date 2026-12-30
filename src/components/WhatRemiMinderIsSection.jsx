@@ -21,7 +21,7 @@ const WhatRemiMinderIsSection = () => {
         </p>
         <p className={styles.leadContrast}>
           Then it summarizes the visit, files your documents, sets reminders,
-          and shares the plan with family in real time.
+          and shares the plan with family.
         </p>
 
         <div className={styles.punchlineBlock}>

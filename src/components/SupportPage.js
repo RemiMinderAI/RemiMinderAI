@@ -12,7 +12,7 @@ const FAQ_ITEMS = [
     id: "account",
     question: "How do I create an account or sign in?",
     answer:
-      "RemiMinderAI is available on the App Store and Google Play. You can sign in with Google or Apple — no separate password required. If you already have an account, tap Sign In on the welcome screen and choose the same method you used when you signed up.",
+      "RemiMinderAI is available on the App Store and Google Play. You can create an account with an email address and password, or continue with Google. On iPhone, you can also continue with Apple. If you already have an account, tap Sign In and use the same method you used when you signed up. When you contact support, include the email address on your RemiMinderAI account.",
   },
   {
     id: "recording",
@@ -24,7 +24,7 @@ const FAQ_ITEMS = [
     id: "scanning",
     question: "How does document or prescription scanning work?",
     answer:
-      "Tap the scan option in the app and point your camera at a prescription or medical document. The app reads the text on-device and extracts medication names, dosages, and instructions. The image itself is not retained — only the extracted text is saved to your dashboard for reference and reminders.",
+      "Tap the scan option in the app and point your camera at a prescription or medical document. The app extracts text from the image so you can review medications, dosages, and instructions. Scanned document images are stored with your account in Google Cloud Storage, and the extracted text is saved with the visit record. You can delete a scanned document from the app at any time.",
   },
   {
     id: "reminders",
@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
     id: "billing",
     question: "How do subscriptions and billing work?",
     answer:
-      "RemiMinderAI offers a free tier during beta, plus paid Family and Premium plans with monthly or yearly billing. Paid subscriptions are processed securely through Stripe. If you have a billing question or need to update your plan, contact us and include the email address on your account.",
+      "Some RemiMinderAI features require a paid subscription. Current listed pricing is $4.99 per month or $35.99 per year, and new subscribers may get a 14-day free trial. Subscriptions are bought and billed through the Apple App Store or Google Play. To manage or cancel a subscription, use your App Store or Google Play subscription settings. Deleting the app does not cancel a subscription. Refunds are handled by Apple or Google under their policies. If you still need help, email team@remiminderai.com and include the email address on your account.",
   },
   {
     id: "privacy",

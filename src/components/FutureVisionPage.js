@@ -201,9 +201,9 @@ export default function FutureVisionPage() {
               <div className={styles.cardIcon}>👨‍👩‍👧</div>
               <h3>Families &amp; Caregivers</h3>
               <p>
-                Caregivers can't always be in the room. We're designing ways for families to stay
-                informed through shared visit summaries, coordinated medication tracking, and clear
-                next steps — so no one is left guessing what the doctor said.
+                The consumer apps already let families share visit summaries and reminders with
+                invited caregivers. We are continuing to design clearer ways for families who
+                cannot be in the room to stay informed.
               </p>
             </div>
             <div className={styles.card}>
@@ -244,7 +244,7 @@ export default function FutureVisionPage() {
               </p>
             </div>
             <div className={styles.deployCard}>
-              <div className={styles.deployTag}>Also Available</div>
+              <div className={styles.deployTag}>Planned</div>
               <h3>Private Cloud</h3>
               <p>
                 A dedicated RemiMinderAI cloud environment for organizations that prefer faster
@@ -258,7 +258,7 @@ export default function FutureVisionPage() {
               <p>
                 Patient-owned recordings processed in a secure cloud environment. The patient
                 controls their data, chooses what to share, and manages their own care information.
-                This is our live product on Android and coming soon to iOS.
+                This is our live consumer product, available now on iOS and Android.
               </p>
             </div>
           </div>
@@ -436,10 +436,9 @@ export default function FutureVisionPage() {
               <div className={styles.cardIcon}>🌍</div>
               <h3>Multilingual by Design</h3>
               <p>
-                RemiMinderAI already supports 10 languages and is designed to expand further —
-                because healthcare conversations don't happen in just one language. Our architecture
-                is built to serve diverse populations with plain-language summaries and voice
-                support in their native language.
+                The consumer apps already support multilingual recording, transcription, and
+                summaries. RemiVox voice reminders are currently English-only. Expanding language
+                support, including voice, is part of the longer-term plan.
               </p>
             </div>
           </div>

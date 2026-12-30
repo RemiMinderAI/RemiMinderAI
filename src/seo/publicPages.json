@@ -4,7 +4,7 @@
     {
       "path": "/",
       "title": "RemiMinderAI — AI Healthcare Companion App for Family Caregivers",
-      "description": "RemiMinderAI is an AI healthcare companion app that records doctor visits, generates summaries, scans lab results, sets voice reminders, and shares care plans with family — in 10 languages. Built for caregivers and older adults.",
+      "description": "RemiMinderAI is a caregiver-first family care organization tool that records doctor visits with consent, generates AI visit summaries in more than one language, scans prescriptions and documents, sets RemiVox reminders, and shares care information with family. RemiVox voice reminders are currently English-only.",
       "lastmod": "2026-12-28",
       "changefreq": "weekly",
       "priority": "1.0",

@@ -30,13 +30,13 @@ describe("LandingPage hero redesign", () => {
       screen.getByText(/when a parent comes home from the hospital or gets a diagnosis/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/record the visit, get an AI summary, scan lab results/i)
+      screen.getByText(/record the visit, get an AI summary, scan prescriptions and documents/i)
     ).toBeInTheDocument();
     expect(screen.getByText(/^Record$/i)).toBeInTheDocument();
     expect(screen.getByText(/^Summarize$/i)).toBeInTheDocument();
     expect(screen.getByText(/^Scan$/i)).toBeInTheDocument();
     expect(screen.getAllByText(/voice reminders/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/share live/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Share$/i)).toBeInTheDocument();
 
     expect(
       screen.getByAltText(/home dashboard with today's schedule/i)
@@ -61,7 +61,7 @@ describe("LandingPage hero redesign", () => {
       screen.getByRole("heading", { name: /set reminders by voice/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /share with family in real time/i })
+      screen.getByRole("heading", { name: /share with family/i })
     ).toBeInTheDocument();
   });
 
@@ -103,7 +103,7 @@ describe("LandingPage hero redesign", () => {
       /built for family caregivers/i,
       /the tools you're already using/i,
       /from the waiting room to your phone/i,
-      /one visit\. any language/i,
+      /one visit\. more than one language/i,
       /real people\. real appointments/i,
     ].map(at);
     expect(sectionOrder.every((index) => index >= 0)).toBe(true);
@@ -128,7 +128,8 @@ describe("LandingPage hero redesign", () => {
       screen.queryByRole("heading", { name: /start caring with confidence/i })
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/zero to beta in 7 weeks/i)).not.toBeInTheDocument();
-    expect(screen.getAllByText(/free 14-day trial/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/14-day free trial/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/no credit card required/i)).not.toBeInTheDocument();
     expect(screen.getByText(/remembers so you don't have to/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /download now/i })).toHaveAttribute(
       "href",
@@ -221,12 +222,12 @@ describe("LandingPage hero redesign", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("heading", { name: /one visit\. any language/i })
+      screen.getByRole("heading", { name: /one visit\. more than one language/i })
     ).toBeInTheDocument();
     expect(screen.getByText(/^español$/i)).toBeInTheDocument();
     expect(screen.getByText("हिन्दी")).toBeInTheDocument();
     expect(
-      screen.getByText(/\+ english, bengali, portuguese, french, german and more/i)
+      screen.getByText(/summaries can be generated in more than one language/i)
     ).toBeInTheDocument();
   });
 
@@ -249,9 +250,11 @@ describe("LandingPage hero redesign", () => {
       screen.getByText(/recap from whoever was in the room, half-remembered/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/recorded and ai-summarized, word for word/i)
+      screen.getByText(/recorded and turned into an ai summary/i)
     ).toBeInTheDocument();
-    expect(screen.getByText(/summaries in 10 languages/i)).toBeInTheDocument();
+    expect(screen.getByText(/summaries in more than one language/i)).toBeInTheDocument();
+    expect(screen.queryByText(/word for word/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/10 languages/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
   });
 
