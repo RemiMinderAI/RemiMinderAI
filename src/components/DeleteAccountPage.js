@@ -6,6 +6,7 @@ import styles from "./DeleteAccountPage.module.css";
 import MarketingHeader from "./MarketingHeader";
 import SiteFooter from "./SiteFooter";
 import { CONTACT_EMAIL } from "../constants/site";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 const DELETION_STEPS = [
   "Open the RemiMinderAI app",
@@ -23,6 +24,7 @@ const DATA_DELETED = [
 ];
 
 export default function DeleteAccountPage() {
+  usePublicPageMeta("/delete-account");
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
 

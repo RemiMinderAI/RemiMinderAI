@@ -1,0 +1,156 @@
+{
+  "origin": "https://remiminderai.com",
+  "pages": [
+    {
+      "path": "/",
+      "title": "RemiMinderAI — AI Healthcare Companion App for Family Caregivers",
+      "description": "RemiMinderAI is an AI healthcare companion app that records doctor visits, generates summaries, scans lab results, sets voice reminders, and shares care plans with family — in 10 languages. Built for caregivers and older adults.",
+      "lastmod": "2026-12-28",
+      "changefreq": "weekly",
+      "priority": "1.0",
+      "index": true,
+      "schema": "home"
+    },
+    {
+      "path": "/about",
+      "title": "About RemiMinderAI",
+      "description": "About RemiMinderAI, an AI healthcare companion that helps families capture, organize, and share medical visit information.",
+      "lastmod": "2026-09-08",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/your-start-guide",
+      "title": "Your Start Guide | RemiMinderAI",
+      "description": "Step-by-step guide to recording visits, reviewing summaries, setting reminders, and organizing health documents in RemiMinderAI.",
+      "lastmod": "2026-09-21",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/blog",
+      "title": "Blog | RemiMinderAI",
+      "description": "Guides for caregivers and families on remembering doctor visits, sharing care plans, and using RemiMinderAI.",
+      "lastmod": "2026-12-09",
+      "changefreq": "weekly",
+      "priority": "0.7",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/blog/building-trust-before-technology-family-caregiving",
+      "title": "The Missing Piece in Family Caregiving: Building Trust Before Technology | RemiMinderAI",
+      "description": "Families have to trust caregiving technology before they will rely on it. Why adoption in caregiving needs to be measured differently, and what we're learning from our first pilot families.",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "index": true,
+      "schema": "article",
+      "image": "/images/blog/building-trust-slide-1.webp"
+    },
+    {
+      "path": "/blog/how-to-remember-what-doctor-said",
+      "title": "How to Remember What the Doctor Said After Your Appointment | RemiMinderAI",
+      "description": "You walked out of the appointment confident you'd remember everything. By dinner, half of it was gone.",
+      "lastmod": "2026-09-18",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "index": true,
+      "schema": "article"
+    },
+    {
+      "path": "/blog/how-to-share-medical-information-with-family-members-who-live-far-away",
+      "title": "How to Share Medical Information With Family Members Who Live Far Away | RemiMinderAI",
+      "description": "Learn practical ways to share doctor's appointment information, coordinate long-distance caregiving, and keep family members informed about an aging parent's healthcare.",
+      "lastmod": "2026-09-18",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "index": true,
+      "schema": "article"
+    },
+    {
+      "path": "/blog/best-apps-managing-elderly-parents-medical-care-2026",
+      "title": "Best Apps for Managing Elderly Parents' Medical Care in 2026 | RemiMinderAI",
+      "description": "Compare the best types of apps for managing an elderly parent's medical care in 2026, including medication reminders, patient portals, family caregiving, appointment summaries, and care coordination.",
+      "lastmod": "2026-09-18",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "index": true,
+      "schema": "article"
+    },
+    {
+      "path": "/blog/caregiver-blog-topics",
+      "title": "Caregiver Blog Topics — Gaps & How RemiMinderAI Bridges Them | RemiMinderAI",
+      "description": "The strongest, least-crowded ground isn't discharge checklists or “new caregiver 101.”",
+      "lastmod": "2026-12-09",
+      "changefreq": "monthly",
+      "priority": "0.3",
+      "index": false,
+      "schema": "article"
+    },
+    {
+      "path": "/future-vision",
+      "title": "Future Vision — RemiMinderAI",
+      "description": "RemiMinderAI Future Vision — Transforming healthcare conversations into action for patients, caregivers, clinicians, and healthcare organizations.",
+      "lastmod": "2026-07-29",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy Policy — RemiMinderAI",
+      "description": "How RemiMinderAI collects, uses, stores, and protects account, recording, and health information.",
+      "lastmod": "2026-11-12",
+      "changefreq": "monthly",
+      "priority": "0.5",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/terms",
+      "title": "Terms of Service — RemiMinderAI",
+      "description": "Terms of Service for the RemiMinderAI apps, website, and related services.",
+      "lastmod": "2026-11-12",
+      "changefreq": "monthly",
+      "priority": "0.5",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/support",
+      "title": "Support | RemiMinderAI",
+      "description": "Answers about accounts, visit recording, scanning, reminders, caregiver access, billing, and privacy.",
+      "lastmod": "2026-11-12",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/pilot",
+      "title": "Pilot RemiMinderAI with Your Families | RemiMinderAI",
+      "description": "Partner with RemiMinderAI to pilot visit summaries and shared care information with the families you serve.",
+      "lastmod": "2026-12-28",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "index": true,
+      "schema": "page"
+    },
+    {
+      "path": "/delete-account",
+      "title": "Delete Your RemiMinderAI Account",
+      "description": "How to delete a RemiMinderAI account and associated data.",
+      "lastmod": "2026-07-24",
+      "changefreq": "monthly",
+      "priority": "0.4",
+      "index": true,
+      "schema": "page"
+    }
+  ]
+}

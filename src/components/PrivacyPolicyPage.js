@@ -4,6 +4,7 @@ import landingStyles from "./LandingPage.module.css";
 import styles from "./PrivacyPolicyPage.module.css";
 import SiteFooter from "./SiteFooter";
 import logo from "../assets/RemiMinder_logo_512.png";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 /**
  * Parse minimal markdown (headings, paragraphs, bold, unordered lists, tables) into React nodes.
@@ -278,6 +279,7 @@ export function buildToc(mdText) {
 }
 
 export default function PrivacyPolicyPage() {
+  usePublicPageMeta("/privacy");
   const navigate = useNavigate();
   const { hash } = useLocation();
   const [rawMd, setRawMd] = useState("");

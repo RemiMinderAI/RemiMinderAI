@@ -10,8 +10,10 @@ import profileParamita from "../assets/profilephotos/tina.jfif";
 import profileAngkon from "../assets/profilephotos/angkon.jpg";
 import { CONTACT_EMAIL } from "../constants/site";
 import { openContactModal } from "./ContactModal";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 /** About page copy per marketing spec (About Page — RemiMinderAI). */
 const AboutPage = () => {
+  usePublicPageMeta("/about");
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
 

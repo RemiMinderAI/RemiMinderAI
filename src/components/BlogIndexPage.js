@@ -6,17 +6,12 @@ import landingStyles from "./LandingPage.module.css";
 import pricingStyles from "./PricingPage.module.css";
 import styles from "./BlogPages.module.css";
 import { BLOG_POSTS, formatPostDate } from "../blog/posts";
-import { usePageMeta } from "../utils/pageMeta";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 export default function BlogIndexPage() {
   const [scrolled, setScrolled] = useState(false);
 
-  usePageMeta({
-    title: "Blog | RemiMinderAI",
-    description:
-      "Guides for caregivers and families on remembering doctor visits, sharing care plans, and using RemiMinderAI.",
-    path: "/blog",
-  });
+  usePublicPageMeta("/blog");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

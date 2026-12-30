@@ -7,7 +7,9 @@ import pricingStyles from "./PricingPage.module.css";
 import styles from "./BlogPages.module.css";
 import { getPostBySlug, formatPostDate } from "../blog/posts";
 import { markdownToReact } from "../blog/markdown";
-import { absoluteUrl, usePageMeta } from "../utils/pageMeta";
+import { absoluteUrl } from "../utils/pageMeta";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
+import { pageJsonLd } from "../seo/jsonLd";
 import { ANDROID_URL, IOS_URL, trackDownloadClick } from "../constants/site";
 import ShareButton from "./ShareButton";
 import SlideCarousel from "./SlideCarousel";
@@ -75,14 +77,15 @@ export default function BlogArticlePage() {
   const post = getPostBySlug(slug);
   const [scrolled, setScrolled] = useState(false);
 
-  usePageMeta({
+  usePublicPageMeta(post ? post.path : `/blog/${slug || ""}`, {
     title: post ? `${post.title} | RemiMinderAI` : "Article not found | RemiMinderAI",
     description: post
       ? post.description
       : "This article is not available on RemiMinderAI.",
-    path: post ? post.path : `/blog/${slug || ""}`,
     type: post ? "article" : "website",
     image: post?.image,
+    robots: post ? "index,follow" : "noindex,follow",
+    jsonLd: post ? pageJsonLd("article", post) : pageJsonLd("page"),
   });
 
   useEffect(() => {

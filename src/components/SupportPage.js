@@ -5,6 +5,7 @@ import styles from "./SupportPage.module.css";
 import MarketingHeader from "./MarketingHeader";
 import SiteFooter from "./SiteFooter";
 import { CONTACT_EMAIL } from "../constants/site";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 const FAQ_ITEMS = [
   {
@@ -76,6 +77,7 @@ const TOPIC_OPTIONS = [
 ];
 
 export default function SupportPage() {
+  usePublicPageMeta("/support");
   const [scrolled, setScrolled] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 

@@ -9,7 +9,9 @@ import topicStyles from "./CaregiverBlogTopics.module.css";
 import ShareButton from "./ShareButton";
 import CaregiverBlogTopics from "./CaregiverBlogTopics";
 import { formatPostDate, getPostBySlug } from "../blog/posts";
-import { absoluteUrl, usePageMeta } from "../utils/pageMeta";
+import { absoluteUrl } from "../utils/pageMeta";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
+import { pageJsonLd } from "../seo/jsonLd";
 import { ANDROID_URL, IOS_URL, trackDownloadClick } from "../constants/site";
 
 const SLUG = "caregiver-blog-topics";
@@ -49,13 +51,14 @@ export default function CaregiverBlogTopicsPage() {
   const post = getPostBySlug(SLUG);
   const [scrolled, setScrolled] = useState(false);
 
-  usePageMeta({
+  usePublicPageMeta(post ? post.path : `/blog/${SLUG}`, {
     title: post ? `${post.title} | RemiMinderAI` : "Article not found | RemiMinderAI",
     description: post
       ? post.description
       : "This article is not available on RemiMinderAI.",
-    path: post ? post.path : `/blog/${SLUG}`,
     type: "article",
+    robots: "noindex,nofollow",
+    jsonLd: post ? pageJsonLd("article", post) : pageJsonLd("page"),
   });
 
   useEffect(() => {

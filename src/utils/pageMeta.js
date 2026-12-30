@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 const SITE_ORIGIN = "https://remiminderai.com";
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/RemiMinder_logo_512.png`;
 
 function upsertMeta(attr, key, content) {
   const selector = `meta[${attr}="${key}"]`;
@@ -29,41 +30,62 @@ function upsertCanonical(href) {
   return { el, created, previous };
 }
 
+function replaceJsonLd(blocks) {
+  document.head
+    .querySelectorAll('script[data-seo-jsonld="true"]')
+    .forEach((node) => node.remove());
+
+  (blocks || []).forEach((block, index) => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.setAttribute("data-seo-jsonld", "true");
+    script.setAttribute("data-seo-jsonld-index", String(index));
+    script.text = JSON.stringify(block);
+    document.head.appendChild(script);
+  });
+}
+
 export function absoluteUrl(path) {
   if (!path || path === "/") return `${SITE_ORIGIN}/`;
   return `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 /**
- * Sets document title, description, Open Graph, and canonical tags for a route.
- * Restores the previous values on unmount so the homepage tags return.
+ * Sets document title, description, Open Graph, Twitter, robots, canonical,
+ * and JSON-LD for a route. Restores the previous values on unmount.
  */
-export function usePageMeta({ title, description, path, type = "website", image }) {
+export function usePageMeta({
+  title,
+  description,
+  path,
+  type = "website",
+  image,
+  robots = "index,follow",
+  jsonLd = [],
+}) {
   const url = absoluteUrl(path);
-  const imageUrl = image ? absoluteUrl(image) : "";
+  const imageUrl = image ? absoluteUrl(image) : DEFAULT_IMAGE;
+  const jsonLdKey = JSON.stringify(jsonLd || []);
 
   useEffect(() => {
     const previousTitle = document.title;
     document.title = title;
 
-    const descriptionMeta = upsertMeta("name", "description", description);
-    const ogTitle = upsertMeta("property", "og:title", title);
-    const ogDescription = upsertMeta("property", "og:description", description);
-    const ogType = upsertMeta("property", "og:type", type);
-    const ogUrl = upsertMeta("property", "og:url", url);
+    const records = [
+      upsertMeta("name", "description", description),
+      upsertMeta("name", "robots", robots),
+      upsertMeta("property", "og:title", title),
+      upsertMeta("property", "og:description", description),
+      upsertMeta("property", "og:type", type),
+      upsertMeta("property", "og:url", url),
+      upsertMeta("property", "og:image", imageUrl),
+      upsertMeta("name", "twitter:card", "summary_large_image"),
+      upsertMeta("name", "twitter:title", title),
+      upsertMeta("name", "twitter:description", description),
+      upsertMeta("name", "twitter:image", imageUrl),
+    ];
     const canonical = upsertCanonical(url);
-    const ogImage = imageUrl
-      ? upsertMeta("property", "og:image", imageUrl)
-      : null;
-    const twitterImage = imageUrl
-      ? upsertMeta("name", "twitter:image", imageUrl)
-      : null;
-    const twitterTitle = imageUrl
-      ? upsertMeta("name", "twitter:title", title)
-      : null;
-    const twitterDescription = imageUrl
-      ? upsertMeta("name", "twitter:description", description)
-      : null;
+    replaceJsonLd(JSON.parse(jsonLdKey));
 
     return () => {
       document.title = previousTitle;
@@ -79,18 +101,10 @@ export function usePageMeta({ title, description, path, type = "website", image 
           record.el.setAttribute(attr, record.previous);
         }
       };
-      restore(descriptionMeta, "content");
-      restore(ogTitle, "content");
-      restore(ogDescription, "content");
-      restore(ogType, "content");
-      restore(ogUrl, "content");
+      records.forEach((record) => restore(record, "content"));
       restore(canonical, "href");
-      restore(ogImage, "content");
-      restore(twitterImage, "content");
-      restore(twitterTitle, "content");
-      restore(twitterDescription, "content");
     };
-  }, [title, description, url, type, imageUrl]);
+  }, [title, description, url, type, imageUrl, robots, jsonLdKey]);
 }
 
 export { SITE_ORIGIN };
