@@ -68,20 +68,24 @@ describe("Blog", () => {
     const postLinks = screen.getAllByRole("link").filter((link) =>
       /^\/blog\/.+/.test(link.getAttribute("href") || "")
     );
-    expect(postLinks[0]).toHaveAttribute(
-      "href",
+    expect(
+      screen.queryByRole("link", {
+        name: /caregiver blog topics/i,
+      })
+    ).not.toBeInTheDocument();
+    expect(postLinks.map((link) => link.getAttribute("href"))).not.toContain(
       "/blog/caregiver-blog-topics"
     );
-    expect(within(postLinks[0]).getByText(/december 9, 2026/i)).toBeInTheDocument();
-    expect(within(postLinks[0]).getByText(/14 min read/i)).toBeInTheDocument();
     const trustCard = screen.getByRole("link", {
       name: /the missing piece in family caregiving: building trust before technology/i,
     });
+    expect(postLinks[0]).toBe(trustCard);
     expect(trustCard).toHaveAttribute(
       "href",
       "/blog/building-trust-before-technology-family-caregiving"
     );
     expect(within(trustCard).getByText(/december 8, 2026/i)).toBeInTheDocument();
+    expect(within(trustCard).getByText(/6 min read/i)).toBeInTheDocument();
   });
 
   test("renders caregiver blog topics with the source copy, filters, and explore section", () => {

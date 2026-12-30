@@ -8,6 +8,8 @@ import styles from "./BlogPages.module.css";
 import { BLOG_POSTS, formatPostDate } from "../blog/posts";
 import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
+const INTERNAL_RESEARCH_BRIEF_SLUG = "caregiver-blog-topics";
+
 export default function BlogIndexPage() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,7 +39,7 @@ export default function BlogIndexPage() {
         </header>
 
         <div className={styles.cardGrid}>
-          {BLOG_POSTS.map((post) => (
+          {BLOG_POSTS.filter((post) => post.slug !== INTERNAL_RESEARCH_BRIEF_SLUG).map((post) => (
             <Link
               key={post.slug}
               to={post.path}
