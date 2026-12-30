@@ -3,8 +3,8 @@
   "pages": [
     {
       "path": "/",
-      "title": "RemiMinderAI: Doctor Visit Summaries for Families",
-      "description": "For the week caregiving starts. Record a parent's doctor visit, get a plain-language summary, organize next steps, and share care information with family.",
+      "title": "RemiMinderAI: record the doctor visit, get the plan in plain language",
+      "description": "For the week caregiving starts. Record a parent's doctor visit, get a plain-language summary of medications and next steps, and share the plan with family. Free 14-day trial.",
       "lastmod": "2026-12-28",
       "changefreq": "weekly",
       "priority": "1.0",
