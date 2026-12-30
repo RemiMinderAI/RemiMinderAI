@@ -5,6 +5,7 @@ import { CONTACT_EMAIL } from "../constants/site";
 import landingStyles from "./LandingPage.module.css";
 import pricingStyles from "./PricingPage.module.css";
 import styles from "./FutureVisionPage.module.css";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 const INTEGRATIONS = [
   { title: "Electronic Health Records", sub: "Epic, Oracle Health/Cerner, athenahealth" },
@@ -68,14 +69,7 @@ const CONSUMERS = [
 export default function FutureVisionPage() {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = "Future Vision — RemiMinderAI";
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePublicPageMeta("/future-vision");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

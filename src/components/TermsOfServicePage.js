@@ -5,8 +5,10 @@ import styles from "./PrivacyPolicyPage.module.css";
 import SiteFooter from "./SiteFooter";
 import logo from "../assets/RemiMinder_logo_512.png";
 import { buildToc, parsePrivacyMarkdown } from "./PrivacyPolicyPage";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 export default function TermsOfServicePage() {
+  usePublicPageMeta("/terms");
   const navigate = useNavigate();
   const { hash } = useLocation();
   const [rawMd, setRawMd] = useState("");

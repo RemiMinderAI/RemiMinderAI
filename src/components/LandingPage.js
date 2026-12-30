@@ -11,8 +11,10 @@ import AnyLanguageSection from "./AnyLanguageSection";
 import WhyNotGroupTextSection from "./WhyNotGroupTextSection";
 import DownloadCloseSection from "./DownloadCloseSection";
 import { Mic, CheckCircle2, Bell, Sparkles } from "lucide-react";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 const LandingPage = () => {
+  usePublicPageMeta("/");
   localStorage.setItem("onboarding_complete", true);
 
   const location = useLocation();

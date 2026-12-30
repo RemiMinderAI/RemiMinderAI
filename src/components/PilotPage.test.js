@@ -61,7 +61,7 @@ describe("Pilot page", () => {
       document.head.querySelector('meta[name="description"]')
     ).toHaveAttribute(
       "content",
-      "Pilot RemiMinderAI with Your Families | RemiMinderAI"
+      "Partner with RemiMinderAI to pilot visit summaries and shared care information with the families you serve."
     );
 
     expect(

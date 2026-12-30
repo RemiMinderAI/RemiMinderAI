@@ -1,4 +1,31 @@
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /sign-in
+Disallow: /sign-up-confirmation
+Disallow: /record
+Disallow: /invitation
+Disallow: /create-account
+Disallow: /email-signup
+Disallow: /email-verification
+Disallow: /complete-profile
+Disallow: /dashboard/
+Disallow: /caregiver-dashboard
+Disallow: /caregiver-settings
+Disallow: /caregiver/
+Disallow: /consent
+Disallow: /patient-
+Disallow: /visit-history
 
 Sitemap: https://remiminderai.com/sitemap.xml

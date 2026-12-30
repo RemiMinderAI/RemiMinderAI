@@ -4,6 +4,7 @@ import SiteFooter from "./SiteFooter";
 import { ANDROID_URL, CONTACT_EMAIL, IOS_URL, trackDownloadClick } from "../constants/site";
 import landingStyles from "./LandingPage.module.css";
 import styles from "./YourStartGuidePage.module.css";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 
 const CONTENTS = [
   {
@@ -147,9 +148,9 @@ function Subsection({ id, title, children }) {
 
 export default function YourStartGuidePage() {
   const [scrolled, setScrolled] = useState(false);
+  usePublicPageMeta("/your-start-guide");
 
   useEffect(() => {
-    document.title = "Your Start Guide | RemiMinderAI";
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);

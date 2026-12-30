@@ -6,12 +6,10 @@ import pricingStyles from "./PricingPage.module.css";
 import styles from "./PilotPage.module.css";
 import MarketingHeader from "./MarketingHeader";
 import { ANDROID_URL, CONTACT_EMAIL, IOS_URL, trackDownloadClick } from "../constants/site";
-import { usePageMeta } from "../utils/pageMeta";
+import { usePublicPageMeta } from "../seo/usePublicPageMeta";
 import pilotInquiry from "../pilotInquiry";
 
 const { ORG_TYPES, validatePilotInquiry } = pilotInquiry;
-
-const PAGE_TITLE = "Pilot RemiMinderAI with Your Families | RemiMinderAI";
 
 const EMPTY = {
   name: "",
@@ -109,11 +107,7 @@ export default function PilotPage() {
   const [status, setStatus] = useState("idle");
   const successRef = useRef(null);
 
-  usePageMeta({
-    title: PAGE_TITLE,
-    description: PAGE_TITLE,
-    path: "/pilot",
-  });
+  usePublicPageMeta("/pilot");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

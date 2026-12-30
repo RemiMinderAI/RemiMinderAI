@@ -5,10 +5,188 @@
       "DISABLE_ESLINT_PLUGIN": "true"
     }
   },
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/future-vision.html",
+      "destination": "/future-vision",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sign-in",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/sign-up-confirmation",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/record",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/invitation",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/create-account",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/email-signup",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/email-verification",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/complete-profile",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/dashboard/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/caregiver-dashboard",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/caregiver-settings",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/caregiver/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/consent",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/patient-(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/visit-history",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/blog/caregiver-blog-topics",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/sign-in",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/sign-up-confirmation",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/record",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/invitation",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/create-account",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/email-signup",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/email-verification",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/complete-profile",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/dashboard/caregiver",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/dashboard/patient",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/caregiver-dashboard",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/caregiver-settings",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/caregiver/invitations",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/consent",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-invitation",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-create-account",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-email-signup",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-email-verification",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-complete-profile",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-registration",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-profile-setup",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-audio-setup",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-consent",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-reminders",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/patient-settings",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/visit-history",
+      "destination": "/app-shell.html"
     }
   ]
 }
