@@ -45,7 +45,7 @@ export const SOFTWARE_APPLICATION_JSON_LD = {
   applicationCategory: "HealthApplication",
   operatingSystem: "iOS, Android",
   description:
-    "RemiMinderAI is a caregiver-first family care organization tool that records doctor visits with consent, generates AI visit summaries, scans prescriptions and documents, sets RemiVox reminders, and shares care information with family. Built for caregivers and older adults.",
+    "RemiMinderAI is a caregiver-first family care organization tool that helps families record doctor visits with consent, review plain-language AI-generated summaries, organize prescriptions and documents, set reminders, and share care information with family.",
   offers: {
     "@type": "Offer",
     price: "0",
